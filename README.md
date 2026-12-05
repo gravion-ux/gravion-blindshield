@@ -62,3 +62,29 @@ python -m unittest discover -s tests -v
 MIT — see [LICENSE](LICENSE). Security policy: [SECURITY.md](SECURITY.md).
 
 Built by Priyanshu Kumar Thakur.
+
+## Scope and limitations
+
+- Obfuscation raises the cost of casual reading; it is not encryption
+  and does not stop a determined reverse engineer with the mapping
+  file. Keep `*.mapping.json` private — it is the owner's recovery key.
+- Equivalence is only as strong as the golden cases supplied: untested
+  code paths are unverified, so protect functions you can test.
+- Zero runtime dependencies and Python 3.9+; JS equivalence checks use
+  `node` when available and are skipped cleanly otherwise.
+
+## Output
+
+`protect` writes the transformed source plus its mapping file,
+`verify` reports pass/fail per golden case, and `deobfuscate` resolves
+an obfuscated identifier back to its original name. All three commands
+are deterministic for a fixed seed, which keeps protected builds
+reproducible in CI.
+
+## How verification works
+
+`verify` replays the golden calls in `cases.json` against both the
+original and the protected build and compares results, so a protection
+change that alters behaviour fails loudly instead of shipping silently.
+Run it in CI with the same seed used for release builds to keep the
+protected output reproducible and the equivalence evidence current.
