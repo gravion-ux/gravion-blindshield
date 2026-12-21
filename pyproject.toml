@@ -4,13 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gravion-blindshield"
-version = "0.1.0"
+version = "0.1.1"
 description = "Blind protection for Python and JS: selective transforms, decoys with watermarks, equivalence proof, measured overhead."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Priyanshu Kumar Thakur" }]
 requires-python = ">=3.9"
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/gravion-ux/gravion-blindshield"
+Repository = "https://github.com/gravion-ux/gravion-blindshield"
+Issues = "https://github.com/gravion-ux/gravion-blindshield/issues"
 
 [project.scripts]
 blindshield = "gravion_blindshield.cli:main"
